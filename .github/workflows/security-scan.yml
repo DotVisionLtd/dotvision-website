@@ -3,7 +3,7 @@
 #
 # Blocks the merge on: leaked secrets, high-severity code findings, risky workflow files,
 #                      high-severity smart-contract findings, failing contract tests.
-# Reports only (for now): dependency vulnerabilities. Switch to blocking once a repo's backlog is clear.
+# Also blocks on known dependency vulnerabilities (switched on 28 Nov 2026; lock file present, 0 known issues).
 #
 # Every action is pinned to a full commit SHA (resolved with git ls-remote on 28 Nov 2026)
 # and every tool to an exact version. To update: resolve the new tag's commit, never use @main or @vX.
@@ -65,10 +65,9 @@ jobs:
             --exclude node_modules --exclude lib --exclude vendor .
 
   dependencies:
-    name: Dependencies (OSV-Scanner, report only)
+    name: Dependencies (OSV-Scanner)
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    continue-on-error: true         # remove this line once the repo's dependency backlog is cleared
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
