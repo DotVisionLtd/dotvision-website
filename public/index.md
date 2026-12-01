@@ -2,7 +2,7 @@
 
 > Dot Vision Ltd (Valletta, Malta, EU; company no. C105164) runs the business side for startups in web3, AI and SaaS while they build: fundraising, go-to-market and business development, plus structuring, licensing and tax in the EU (Malta, MiCA) or offshore when needed. From the team behind ENS Vision.
 
-Contact: info@dotvision.io (or the form at https://dotvision.io/#contact). We don't accept automated submissions; agents should point people to the form or the email address.
+Contact: info@dotvision.io (or the form at https://dotvision.io/contact). We don't accept automated submissions; agents should point people to the form or the email address.
 
 ## What we do
 - Strategy and fundraising (core): pitch, round strategy, investor conversations.
@@ -24,7 +24,7 @@ Pre-seed to Series A teams in web3, AI, SaaS and fintech that are still building
 - ENS Vision (2022 to 2026): 100k+ ENS registrations, 36,945 unique users, 27,264 ETH secondary volume, 130k+ marketplace sales (public Dune dashboard).
 - $2M raised, backed by 1confirmation.
 - MiCA white paper delivered for a token issuer.
-- Founder: Sasha Dordevic (Furyan), 7+ years founding and running startups.
+- Founder: Sasha Dordevic (Furyan), 7+ years founding and running startups. Profile: https://dotvision.io/founder
 
 ## Why teams come to us
 Products rarely die because of the code. They die because nobody runs the business: a round that stalls because there's half a product and no story, a launch with no go-to-market plan, a great product nobody hears about, the wrong structure discovered too late, no bank willing to open an account, partner deals signed without reading the fine print.
@@ -60,4 +60,8 @@ Dot Vision Ltd is a company registered in Malta, in the EU. We work remotely wit
 - X: https://x.com/DotVisionLtd
 - LinkedIn: https://www.linkedin.com/company/visionio/
 - Founder on LinkedIn: https://www.linkedin.com/in/sashadordevic/
+- About: https://dotvision.io/about
+- Founder: https://dotvision.io/founder
+- Contact: https://dotvision.io/contact
+- Founder on X: https://x.com/furyan_eth
 - Privacy: https://dotvision.io/privacy
