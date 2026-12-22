@@ -96,47 +96,6 @@
     showPlan(false);
   }
 
-  /* Approve board: an example, nothing is sent */
-  var board = $("board");
-  if (board) {
-    var work = $("b-work"), wait = $("b-wait"), done = $("b-done"), end = $("b-end"), timers = [];
-    var start = [work.innerHTML, wait.innerHTML, done.innerHTML];
-    var refresh = function () {
-      $("b-count").textContent = done.children.length + " of 5 decided by a person";
-      end.hidden = !!(wait.children.length || work.children.length);
-      board.querySelectorAll(".acts button").forEach(function (x) {
-        x.setAttribute("aria-label", x.textContent + ": " + x.closest(".card").querySelector("b").textContent);
-      });
-    };
-    var focusNext = function () {
-      var n = wait.querySelector("button") || (end.hidden ? null : $("b-reset"));
-      if (n) n.focus({ preventScroll: true });
-    };
-    board.addEventListener("click", function (e) {
-      var b = e.target.closest("button");
-      if (!b) return;
-      if (b.id === "b-reset") {
-        timers.forEach(clearTimeout); timers = [];
-        [work, wait, done].forEach(function (ul, i) { ul.innerHTML = start[i]; });
-        refresh(); focusNext(); return;
-      }
-      var card = b.closest(".card"), note = card.querySelector(".note");
-      if (b.classList.contains("yes")) {
-        note.textContent = card.dataset.sent;
-        done.appendChild(card);
-        var next = work.querySelector(".card:not(.redo)");
-        if (next) wait.appendChild(next);
-      } else {
-        note.textContent = "Changes asked, the agent is redoing it";
-        card.classList.add("redo");
-        work.appendChild(card);
-        timers.push(setTimeout(function () { card.classList.remove("redo"); wait.appendChild(card); refresh(); }, 2500));
-      }
-      refresh(); focusNext();
-    });
-    refresh();
-  }
-
   /* Basics check (runs in the browser only; nothing is stored) */
   var cf = $("check-form");
   var gaps = ["why now", "storefront", "community home", "direct outreach", "tracking"];
