@@ -2,7 +2,14 @@
   "name": "dotvision-site",
   "private": true,
   "version": "1.0.0",
-  "scripts": { "build": "node scripts/copy-fonts.mjs" },
-  "dependencies": { "@fontsource/bai-jamjuree": "^5.0.0" },
-  "engines": { "node": ">=20" }
+  "scripts": {
+    "build": "node scripts/copy-fonts.mjs"
+  },
+  "dependencies": {
+    "@fontsource/bai-jamjuree": "^5.0.0",
+    "@fontsource/jetbrains-mono": "^5.3.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }

@@ -17,6 +17,9 @@ Contact: info@dotvision.io (or the form at https://dotvision.io/contact). We don
 3. Go-to-market sprint: 2 to 4 weeks, fixed price.
 4. Monthly retainer: month to month, no long contracts.
 
+## How we use AI
+Work is prepared by AI agents and decided by people: our chief of staff is an AI agent called Boris with a team of ten, and a person sends every email, DM and post. Client material goes to one AI provider, Anthropic's Claude, and to no other AI service.
+
 ## Who it's for
 Pre-seed to Series A teams in web3, AI, SaaS and fintech that are still building or just launched, and thin on the business side, especially teams entering new markets, selling to regulated buyers or entering the EU.
 
@@ -38,6 +41,9 @@ The intro call is free. Every step after it has a fixed scope and a fixed price,
 
 **Do you only work with crypto projects?**
 No. We work with startups across web3, AI and SaaS. What they share: a team focused on building, and a business side that is thin or missing.
+
+**Do AI agents work on my project?**
+Yes. They research, draft and check. A person decides, and a person sends everything. Client material goes to one AI provider, Anthropic's Claude, and to no other AI service.
 
 **Can you help us set up in Malta, the EU or offshore?**
 Yes. We map the options for company setup, licensing (including MiCA), tax and banking, then work start to end with our legal partner MK Fintech Partners (Malta) and licensed accountants, and keep the process moving. We don't practice law ourselves.
@@ -61,6 +67,9 @@ Dot Vision Ltd is a company registered in Malta, in the EU. We work remotely wit
 - LinkedIn: https://www.linkedin.com/company/visionio/
 - Founder on LinkedIn: https://www.linkedin.com/in/sashadordevic/
 - About: https://dotvision.io/about
+- Free basics check: https://dotvision.io/basics-check
+- EU or offshore: https://dotvision.io/eu-or-offshore
+- FAQ: https://dotvision.io/faq
 - Founder: https://dotvision.io/founder
 - Contact: https://dotvision.io/contact
 - Founder on X: https://x.com/furyan_eth

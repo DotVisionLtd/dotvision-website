@@ -17,6 +17,9 @@ Contact: info@dotvision.io (or the form at https://dotvision.io/contact). We don
 3. Go-to-market sprint: 2 to 4 weeks, fixed price.
 4. Monthly retainer: month to month, no long contracts.
 
+## How we use AI
+Work is prepared by AI agents and decided by people: our chief of staff is an AI agent called Boris with a team of ten, and a person sends every email, DM and post. Client material goes to one AI provider, Anthropic's Claude, and to no other AI service.
+
 ## Who it's for
 Pre-seed to Series A teams in web3, AI, SaaS and fintech that are still building or just launched, and thin on the business side, especially teams entering new markets, selling to regulated buyers or entering the EU.
 
@@ -33,6 +36,9 @@ Pre-seed to Series A teams in web3, AI, SaaS and fintech that are still building
 - LinkedIn: https://www.linkedin.com/company/visionio/
 - Founder on LinkedIn: https://www.linkedin.com/in/sashadordevic/
 - About: https://dotvision.io/about
+- Free basics check: https://dotvision.io/basics-check
+- EU or offshore: https://dotvision.io/eu-or-offshore
+- FAQ: https://dotvision.io/faq
 - Founder: https://dotvision.io/founder
 - Contact: https://dotvision.io/contact
 - Founder on X: https://x.com/furyan_eth
