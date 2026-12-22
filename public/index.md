@@ -17,9 +17,6 @@ Contact: info@dotvision.io (or the form at https://dotvision.io/contact). We don
 3. Go-to-market sprint: 2 to 4 weeks, fixed price.
 4. Monthly retainer: month to month, no long contracts.
 
-## How we use AI
-Work is prepared by AI agents and decided by people: our chief of staff is an AI agent called Boris with a team of ten, and a person sends every email, DM and post.
-
 ## Who it's for
 Pre-seed to Series A teams in web3, AI, SaaS and fintech that are still building or just launched, and thin on the business side, especially teams entering new markets, selling to regulated buyers or entering the EU.
 
@@ -42,9 +39,6 @@ The intro call is free. Every step after it has a fixed scope and a fixed price,
 **Do you only work with crypto projects?**
 No. We work with startups across web3, AI and SaaS. What they share: a team focused on building, and a business side that is thin or missing.
 
-**Do AI agents work on my project?**
-Yes. They research, draft and check. A person decides, and a person sends everything.
-
 **Can you help us set up in Malta, the EU or offshore?**
 Yes. We map the options for company setup, licensing (including MiCA), tax and banking, then work start to end with our legal partner MK Fintech Partners (Malta) and licensed accountants, and keep the process moving. We don't practice law ourselves.
 
@@ -56,6 +50,9 @@ We run a light security and compliance check before launch: dependencies, TLS, G
 
 **Can you build the product too?**
 Our engineering partner Schatzl IT Solutions in Graz, Austria builds web3 and web2 products, from smart contracts to apps and backends, plus technical reviews before you raise. If you already have developers, our partner can add extra hands or a second opinion.
+
+**Do you use AI in your work?**
+Yes, as a tool: research, first drafts and checks. People do the thinking, take the calls and send everything.
 
 **Where are you based?**
 Dot Vision Ltd is a company registered in Malta, in the EU. We work remotely with teams worldwide.
