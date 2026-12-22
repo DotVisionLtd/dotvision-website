@@ -35,6 +35,10 @@
     gtag("js", new Date());
     gtag("config", GA_ID, { anonymize_ip: true });
   }
+  /* Tells GA4 that the contact form was sent. Only with consent; never sends what was written. */
+  function trackLead() {
+    if (gaLoaded && store.get("dv-consent") === "granted") gtag("event", "generate_lead", { form_page: location.pathname });
+  }
   var banner = document.getElementById("consent");
   var choice = store.get("dv-consent");
   if (choice === "granted") loadGA();
@@ -119,7 +123,7 @@
     fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
       .then(function (res) {
-        if (res.ok) { form.reset(); tField.value = String(Date.now()); say("Message sent. We'll reply to " + email + ".", "ok"); if (window.turnstile) window.turnstile.reset(); return; }
+        if (res.ok) { trackLead(); form.reset(); tField.value = String(Date.now()); say("Message sent. We'll reply to " + email + ".", "ok"); if (window.turnstile) window.turnstile.reset(); return; }
         var code = res.j && res.j.error;
         if (code === "not_configured") say("The form isn't connected yet. Please email info@dotvision.io.", "err");
         else if (code === "rate_limited") say("Too many messages in a short time. Please try again in a few minutes or email info@dotvision.io.", "err");
