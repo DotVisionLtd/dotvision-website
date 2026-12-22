@@ -20,6 +20,10 @@
     });
   }
 
+  /* A basics check result handed over in the address (#check-2-4): read it, then clean the address before analytics can load */
+  var handed = /^#check((?:-[1-5]){0,5})$/.exec(location.hash);
+  if (handed) history.replaceState(null, "", location.pathname);
+
   /* Consent + Google Analytics 4 (basic Consent Mode: GA loads only after "Allow") */
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
@@ -56,43 +60,118 @@
   });
 
 
-  /* Basics check (runs in the browser only; nothing is stored or sent) */
-  var cf = document.getElementById("check-form");
+  document.documentElement.classList.add("js");
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* Fills the message box only while the visitor hasn't typed in it */
+  var msgBox = $("f-message"), autoText = "";
+  function prefill(text) {
+    if (msgBox && msgBox.value === autoText) { msgBox.value = text; autoText = text; }
+  }
+
+  /* Homepage terminal (runs in the browser only; nothing is stored or sent) */
+  var term = $("term");
+  if (term) {
+    var kinds = {
+      ai: ["an AI product", "What the EU AI Act asks of products like yours."],
+      saas: ["a SaaS tool", "VAT, and which country your first customers sit in."],
+      web3: ["a web3 product", "Where your users are, because it decides licensing and banking."],
+      token: ["a token", "Whether you need a MiCA white paper before you list in the EU."]
+    };
+    var stages = {
+      building: ["it isn't finished yet", "One sentence a stranger understands: why this, why now.", "One segment, one channel, and the first ten conversations."],
+      launched: ["it just launched", "A basics check: message, storefront, community, outreach, tracking.", "Fix the weakest one, then start direct outreach to one segment."],
+      raising: ["you're raising a round now", "The story, the deck, and a round size you can defend.", "A shortlist of investors who back your stage, with warm intros first."]
+    };
+    var showPlan = function (byUser) {
+      var k = kinds[term.elements.kind.value] || kinds.ai, g = stages[term.elements.stage.value] || stages.building;
+      $("t-sum").textContent = "You're building " + k[0] + " and " + g[0] + ". Here's where we'd start.";
+      $("t-first").textContent = g[1];
+      $("t-then").textContent = g[2];
+      $("t-watch").textContent = k[1];
+      if (byUser) prefill("We're building " + k[0] + " and " + g[0].replace("you're", "we're") + ". ");
+    };
+    term.addEventListener("change", function () { showPlan(true); });
+    term.addEventListener("submit", function (e) { e.preventDefault(); });
+    showPlan(false);
+  }
+
+  /* Approve board: an example, nothing is sent */
+  var board = $("board");
+  if (board) {
+    var work = $("b-work"), wait = $("b-wait"), done = $("b-done"), end = $("b-end"), timers = [];
+    var start = [work.innerHTML, wait.innerHTML, done.innerHTML];
+    var refresh = function () {
+      $("b-count").textContent = done.children.length + " of 5 decided by a person";
+      end.hidden = !!(wait.children.length || work.children.length);
+      board.querySelectorAll(".acts button").forEach(function (x) {
+        x.setAttribute("aria-label", x.textContent + ": " + x.closest(".card").querySelector("b").textContent);
+      });
+    };
+    var focusNext = function () {
+      var n = wait.querySelector("button") || (end.hidden ? null : $("b-reset"));
+      if (n) n.focus({ preventScroll: true });
+    };
+    board.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      if (b.id === "b-reset") {
+        timers.forEach(clearTimeout); timers = [];
+        [work, wait, done].forEach(function (ul, i) { ul.innerHTML = start[i]; });
+        refresh(); focusNext(); return;
+      }
+      var card = b.closest(".card"), note = card.querySelector(".note");
+      if (b.classList.contains("yes")) {
+        note.textContent = card.dataset.sent;
+        done.appendChild(card);
+        var next = work.querySelector(".card:not(.redo)");
+        if (next) wait.appendChild(next);
+      } else {
+        note.textContent = "Changes asked, the agent is redoing it";
+        card.classList.add("redo");
+        work.appendChild(card);
+        timers.push(setTimeout(function () { card.classList.remove("redo"); wait.appendChild(card); refresh(); }, 2500));
+      }
+      refresh(); focusNext();
+    });
+    refresh();
+  }
+
+  /* Basics check (runs in the browser only; nothing is stored) */
+  var cf = $("check-form");
+  var gaps = ["why now", "storefront", "community home", "direct outreach", "tracking"];
   if (cf) {
     var fixes = [
-      ["why now", "Start with your one-sentence “why now”. Every post, deck and DM gets easier once a stranger understands it in one read."],
-      ["storefront", "Fix your storefront. Your X profile and website are where people decide in seconds whether to keep reading."],
-      ["community home", "Pick one home for your community and point everything there before adding more channels."],
-      ["direct outreach", "Start direct outreach. Posting alone rarely brings the first users; conversations do."],
-      ["tracking", "Set up basic tracking, so you know which channel brings users and what they do first."]
+      "Start with your one-sentence \u201cwhy now\u201d. Every post, deck and DM gets easier once a stranger understands it in one read.",
+      "Fix your storefront. Your X profile and website are where people decide in seconds whether to keep reading.",
+      "Pick one home for your community and point everything there before adding more channels.",
+      "Start direct outreach. Posting alone rarely brings the first users; conversations do.",
+      "Set up basic tracking, so you know which channel brings users and what they do first."
     ];
-    var res = document.getElementById("check-result"), hint = document.getElementById("check-hint");
-    cf.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var score = 0, missing = [], unanswered = 0;
+    cf.addEventListener("submit", function (e) { e.preventDefault(); });
+    cf.addEventListener("change", function () {
+      var score = 0, missing = [], left = 0;
       for (var i = 1; i <= 5; i++) {
-        var v = cf.querySelector('input[name="q' + i + '"]:checked');
-        if (!v) { unanswered++; continue; }
-        if (v.value === "1") score++; else missing.push(i - 1);
+        var v = cf.elements["q" + i].value;
+        if (!v) left++; else if (v === "1") score++; else missing.push(i);
       }
-      if (unanswered) { hint.textContent = "Answer all five questions to see your result (" + unanswered + " left)."; res.hidden = true; return; }
-      hint.textContent = "";
-      document.getElementById("check-score").textContent = score + " of 5";
-      document.getElementById("check-fix").textContent = missing.length
-        ? "Do this first. " + fixes[missing[0]][1]
+      $("c-cta").hidden = !!left;
+      $("c-head").textContent = left ? left + " left" : score + " of 5";
+      $("c-text").textContent = left ? "Answer all five to see what to do first."
+        : missing.length ? "Do this first. " + fixes[missing[0] - 1]
         : "Your basics are in place. The next step is a go-to-market sprint on one segment and one channel.";
-      res.hidden = false; res.focus();
-      var msg = document.getElementById("f-message");
-      var names = missing.map(function (m) { return fixes[m][0]; });
-      document.getElementById("check-cta").onclick = function () {
-        if (msg && !msg.value.trim()) msg.value = "Basics check: " + score + " of 5" + (names.length ? " (missing: " + names.join(", ") + ")" : "") + ". We'd like you to run the full check.";
-      };
+      /* The result travels in the part of the address after #, which browsers never send to a server */
+      $("c-cta").href = "/contact#check" + missing.map(function (n) { return "-" + n; }).join("");
     });
   }
 
   /* Contact form */
   var form = document.getElementById("contact-form");
   if (!form) return;
+  if (handed) {
+    var open = handed[1].split("-").filter(Boolean).map(function (n) { return gaps[n - 1]; });
+    prefill("Basics check: " + (5 - open.length) + " of 5" + (open.length ? " (missing: " + open.join(", ") + ")" : "") + ". We'd like you to run the full check. ");
+  }
   var status = document.getElementById("form-status");
   var tField = document.getElementById("f-t");
   tField.value = String(Date.now());
@@ -123,7 +202,7 @@
     fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
       .then(function (res) {
-        if (res.ok) { trackLead(); form.reset(); tField.value = String(Date.now()); say("Message sent. We'll reply to " + email + ".", "ok"); if (window.turnstile) window.turnstile.reset(); return; }
+        if (res.ok) { trackLead(); form.reset(); autoText = ""; tField.value = String(Date.now()); say("Message sent. We'll reply to " + email + ".", "ok"); if (window.turnstile) window.turnstile.reset(); return; }
         var code = res.j && res.j.error;
         if (code === "not_configured") say("The form isn't connected yet. Please email info@dotvision.io.", "err");
         else if (code === "rate_limited") say("Too many messages in a short time. Please try again in a few minutes or email info@dotvision.io.", "err");
