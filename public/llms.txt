@@ -7,6 +7,7 @@ Contact: info@dotvision.io (or the form at https://dotvision.io/contact). We don
 ## What we do
 - Strategy and fundraising (core): pitch, round strategy, investor conversations.
 - Go-to-market and business development (core): positioning, a go-to-market plan for one segment and one channel, partnerships, first pipeline.
+- MiCA Launch Pack (fixed scope, pricing on inquiry): MiCA white paper drafted and converted to ESMA format, rule check, marketing-communications check, legal review by MK Fintech Partners (Malta). https://dotvision.io/mica-launch-pack
 - Structuring, licensing and tax (when needed): company setup, licensing including MiCA and MiCA white papers, VAT, tax and banking, EU (Malta) or offshore, with our legal partner MK Fintech Partners (Malta, https://mkfintechpartners.com/) and licensed accountants. We don't practice law ourselves.
 - Security and compliance check (add-on): pre-launch hygiene (dependencies, TLS, GDPR and cookies, basic smart-contract checks); deep audits go to specialist partners.
 - Product development (add-on, with our engineering partner Schatzl IT Solutions, Graz, Austria, https://schits.at/en): web3 and web2 products, from smart contracts, indexers and marketplaces to apps and backends, plus technical reviews before a raise.
@@ -35,6 +36,7 @@ Pre-seed to Series A teams in web3, AI, SaaS and fintech that are still building
 - About: https://dotvision.io/about
 - Free basics check: https://dotvision.io/basics-check
 - EU or offshore: https://dotvision.io/eu-or-offshore
+- MiCA Launch Pack: https://dotvision.io/mica-launch-pack
 - FAQ: https://dotvision.io/faq
 - Founder: https://dotvision.io/founder
 - Contact: https://dotvision.io/contact
