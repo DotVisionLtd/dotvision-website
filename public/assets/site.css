@@ -206,7 +206,7 @@ section{scroll-margin-top:84px}
 .map h3{font-weight:600;font-size:1.5rem;line-height:1.25}
 .map .in{border-top:2px solid var(--bone)}
 .map .in li{padding:20px 0;border-bottom:1px solid var(--line)}
-.map .in p{font:400 1rem/1.5 var(--m);color:#CFC8BF;margin-top:4px}
+.map .in p{color:#CFC8BF;margin-top:4px}
 .map .out{display:grid;gap:14px}
 .map .out li{background:var(--yellow);color:var(--ink);border-radius:4px;padding:24px 28px}
 .map .out h3{font-weight:700}
