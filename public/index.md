@@ -66,6 +66,10 @@ Dot Vision Ltd is a company registered in Malta, in the EU. We work remotely wit
 - About: https://dotvision.io/about
 - Free basics check: https://dotvision.io/basics-check
 - EU or offshore: https://dotvision.io/eu-or-offshore
+- MiCA Launch Pack: https://dotvision.io/mica-launch-pack
+- Do I need a MiCA white paper?: https://dotvision.io/do-i-need-a-mica-white-paper
+- MiCA white paper cost: https://dotvision.io/mica-white-paper-cost
+- MiCA white paper converter: https://dotvision.io/mica-white-paper-converter
 - FAQ: https://dotvision.io/faq
 - Founder: https://dotvision.io/founder
 - Contact: https://dotvision.io/contact

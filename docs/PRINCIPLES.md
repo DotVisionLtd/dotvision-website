@@ -13,7 +13,7 @@ What every page on dotvision.io has to keep to. If a request goes against one of
 
 - Short, plain sentences. No buzzwords and no hype.
 - No em dashes or en dashes. Write "2 to 4 weeks".
-- No prices. Scope and price are agreed on the intro call.
+- No prices and no fees, including official ones. Scope and price are agreed on the intro call.
 - Every number needs a public source. Don't round up and don't add new ones without a link.
 - Write "from the team behind ENS Vision", never "we are ENS Vision".
 

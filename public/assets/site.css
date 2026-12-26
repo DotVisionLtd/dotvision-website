@@ -212,6 +212,9 @@ section{scroll-margin-top:84px}
 .map .out h3{font-weight:700}
 @media (max-width:860px){.map{grid-template-columns:minmax(0,1fr)}}
 
+/* several blocks in one band */
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(48px,6vw,80px)}
+
 /* faq */
 .faq{border-top:2px solid var(--bone)}
 .faq div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 64px;padding:28px 0;border-bottom:1px solid var(--line)}
