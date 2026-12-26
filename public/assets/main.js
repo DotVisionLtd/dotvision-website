@@ -124,6 +124,29 @@
     });
   }
 
+  /* "Do I need a MiCA white paper?" (runs in the browser only; nothing is stored). The first rule that fits decides. */
+  var mf = $("mica-form");
+  if (mf) {
+    var rules = [
+      [2, "1", "Stricter rules apply", "Tokens that track a currency or another asset count as stablecoins. The issuer usually needs a licence first. Speak to a lawyer before anything else."],
+      [3, "1", "Other rules may apply", "A token that works like a share or bond may be a financial instrument. Then securities rules apply instead of MiCA. Get the classification checked first."],
+      [1, "0", "Probably not", "MiCA covers offers to people in the EU and listings on EU platforms. If either changes, check again before you launch."],
+      [4, "1", "Probably not", "Tokens that are truly one of a kind are outside MiCA. A large series of similar tokens may still be covered, so have that checked."],
+      [5, "1", "Likely yes", "A listing on an EU trading platform needs a white paper, and the exemptions don't apply once you plan one. Notify the regulator at least 20 working days before you publish."],
+      [6, "1", "Possibly exempt", "Your offer may not need a white paper. Get it confirmed in writing, and check again if the offer grows or you decide to list."],
+      [6, "0", "Likely yes", "An offer to people in the EU without an exemption needs a white paper. Notify the regulator at least 20 working days before you publish."]
+    ];
+    mf.addEventListener("submit", function (e) { e.preventDefault(); });
+    mf.addEventListener("change", function () {
+      var left = 0;
+      for (var i = 1; i <= 6; i++) if (!mf.elements["m" + i].value) left++;
+      var hit = rules.filter(function (r) { return mf.elements["m" + r[0]].value === r[1]; })[0];
+      $("m-cta").hidden = !!left;
+      $("m-head").textContent = left ? left + " left" : hit[2];
+      $("m-text").textContent = left ? "Answer all six to see what likely applies." : hit[3] + " This is a first pointer, not legal advice.";
+    });
+  }
+
   /* Contact form */
   var form = document.getElementById("contact-form");
   if (!form) return;

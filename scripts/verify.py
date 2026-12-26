@@ -164,6 +164,23 @@ def check_behaviour(browser, base):
         page.check(f'input[name=q{i}][value="1"]')
     expect(page.locator(".result").inner_text().strip(), "basics check", "shows no result")
 
+    page.goto(base + "/do-i-need-a-mica-white-paper")
+    # answers to questions 1 to 6, and the heading they must give
+    for answers, heading in (
+        ("100010", "Likely yes"),
+        ("100011", "Likely yes"),
+        ("100001", "Possibly exempt"),
+        ("100000", "Likely yes"),
+        ("000000", "Probably not"),
+        ("100100", "Probably not"),
+        ("110010", "Stricter rules apply"),
+        ("101010", "Other rules may apply"),
+    ):
+        for i, value in enumerate(answers, 1):
+            page.check(f'input[name=m{i}][value="{value}"]')
+        got = page.inner_text("#m-head")
+        expect(got == heading, "MiCA check", f"{answers} gives '{got}', not '{heading}'")
+
     page.goto(base + "/contact")
     page.click("#contact-form button")
     page.wait_for_timeout(300)
